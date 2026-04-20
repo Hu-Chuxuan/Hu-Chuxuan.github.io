@@ -3,461 +3,514 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hyoungjoo Kim</title>
+    <title>Chuxuan Hu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Mulish:wght@400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <style>
+        * { box-sizing: border-box; }
+
         body {
             font-family: 'Montserrat', sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #f5f5f5;
+            background-color: #f0f4f8;
             color: #333;
         }
 
         .container {
-            max-width: 1000px;
-            margin: 20px auto;
-            padding: 20px;
+            max-width: 960px;
+            margin: 30px auto;
+            padding: 0 20px 40px;
             background-color: #fff;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
-            border-radius: 10px;
+            box-shadow: 0 0 24px rgba(0,0,0,0.09);
+            border-radius: 12px;
         }
 
+        /* ── Header ── */
         .header {
-            text-align: center;
-            margin-bottom: 10px;
-            position: relative;
-        }
-
-        .profile-pic {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            margin-bottom: 0px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            transition: transform 0.5s ease;
-            cursor: pointer;
-        }
-
-        .profile-pic-outer {
-            width: 200px;
-            height: 200px;
-            margin-bottom: 0px;
-            text-align: center;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .profile-pic-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            text-align: center;
-            transition: transform 0.5s ease;
-            transform-style: preserve-3d;
-        }
-
-        .profile-pic-front, .profile-pic-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-        }
-
-        .profile-pic-back {
-            transform: rotateY(180deg);
-        }
-
-        h1 {
-            width: fit-content;
-            margin: auto;
-            font-size: 36px;
-            margin-bottom: 10px;
-            color: #333;
-            transition: transform 0.3s ease;
-        }
-
-        p.subtitle {
-            width: fit-content;
-            margin: auto;
-            font-family: 'Mulish', sans-serif;
-            font-size: 18px;
-            margin-bottom: 20px;
-            color: #777;
-            transition: transform 0.3s ease;
-        }
-
-        .content {
-            width: 100%;
-            height: fit-content;
-        }
-
-        .section {
-            margin-bottom: 30px;
-        }
-
-        .section h2 {
-            font-size: 24px;
-            margin-left: 20px;
-            margin-right: 20px;
-            margin-bottom: 15px;
-            text-indent: 10px;
-            color: #333;
-            position: relative;
-            padding-bottom: 5px;
-        }
-
-        .section h2::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background-color: #7dbf6b;
-        }
-
-        .section p {
-            font-family: 'Mulish', sans-serif;
-            line-height: 1.6;
-            font-size: 15px;
-            color: #555;
-            text-align: justify;
-            margin-left: 20px;
-            margin-right: 20px;
-        }
-
-        .section p a {
-            color: #555;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .section p a:hover {
-            color: #7dbf6b;
-        }
-
-        .section p span {
-            float: right;
-            color: #777;
-        }
-
-        .header-icons {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-        }
-
-        .header-icons a {
-            display: block;
-            width: 40px;
-            height: 40px;
-            line-height: 40px;
-            text-align: center;
-            border-radius: 50%;
-            background-color: #7dbf6b;
-            color: #fff;
-            margin-left: 10px;
-            margin-bottom: 10px;
-            font-size: 18px;
-            transition: background-color 0.3s ease;
-        }
-
-        .header-icons a:hover {
-            background-color: #6aa84f;
-        }
-
-        .header-switch {
             display: flex;
-            flex-direction: row;
+            align-items: center;
+            gap: 32px;
+            padding: 36px 36px 28px;
+            border-bottom: 2px solid #e8edf2;
+        }
+
+        .profile-pic-wrap {
+            flex-shrink: 0;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.13);
+            background: #dce6f0;
+        }
+
+        .profile-pic-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-pic-wrap .initials {
+            width: 100%;
+            height: 100%;
+            display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 52px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #3a7bd5, #2563b0);
         }
 
-        .header-switch a {
-            display: block;
-            padding: 5px 10px;
-            font-size: 20px;
-            text-align: center;
-            background-color: #fff;
-            color: #7dbf6b;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background-color 0.3s ease, color 0.3s ease;
-            cursor: pointer;
+        .header-text { flex: 1; }
+
+        .header-text h1 {
+            margin: 0 0 6px;
+            font-size: 34px;
+            color: #1a2a3a;
         }
 
-        .header-switch-divider {
-            width: 2px;
-            height: 20px;
-            background-color: #7dbf6b;
-            margin: 0 10px;
-        }
-
-        .footnote {
-            max-width: 800px;
-            margin: 20px auto;
-            font-family: 'Merriweather', serif;
-            font-size: 12px;
+        .header-text .subtitle {
+            font-family: 'Mulish', sans-serif;
+            font-size: 16px;
             color: #555;
-            text-align: right;
+            margin: 0 0 4px;
         }
 
-        .album {
+        .header-text .affiliation {
+            font-family: 'Mulish', sans-serif;
+            font-size: 14px;
+            color: #777;
+            margin: 0 0 16px;
+        }
+
+        .header-text .affiliation a {
+            color: #3a7bd5;
+            text-decoration: none;
+        }
+
+        .header-text .affiliation a:hover { text-decoration: underline; }
+
+        .icon-row {
             display: flex;
+            gap: 10px;
             flex-wrap: wrap;
-            justify-content: center;
         }
 
-        .album-item {
-            width: fit-content;
-            height: fit-content;
-            margin-left: auto;
-            margin-right: auto;
-            text-align: center;
-            display: inline-block;
-            vertical-align: top;
-            margin: 10px;
+        .icon-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background-color: #3a7bd5;
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Mulish', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background-color 0.2s;
         }
 
-        .album-photo {
-            width: 300px;
-            height: 300px;
-            border-radius: 10%;
-            margin-bottom: 0px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        .icon-btn:hover { background-color: #2563b0; }
+
+        /* ── Sections ── */
+        .content { padding: 0 36px; }
+
+        .section { margin-top: 32px; }
+
+        .section h2 {
+            font-size: 20px;
+            color: #1a2a3a;
+            margin: 0 0 14px;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #3a7bd5;
         }
 
-        .album-about {
-            width: 300px;
-            height: fit-content;
+        /* About */
+        .about-text {
             font-family: 'Mulish', sans-serif;
             font-size: 15px;
+            line-height: 1.7;
+            color: #444;
+        }
+
+        .about-text a { color: #3a7bd5; text-decoration: none; }
+        .about-text a:hover { text-decoration: underline; }
+
+        /* Education */
+        .edu-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .edu-years {
+            flex-shrink: 0;
+            width: 180px;
+            font-family: 'Mulish', sans-serif;
+            font-size: 13px;
+            color: #888;
+            padding-top: 2px;
+        }
+
+        .edu-body { flex: 1; }
+
+        .edu-body .degree {
+            font-weight: 700;
+            font-size: 15px;
+            color: #1a2a3a;
+        }
+
+        .edu-body .school {
+            font-family: 'Mulish', sans-serif;
+            font-size: 14px;
             color: #555;
+            margin-top: 2px;
+        }
+
+        .edu-body .detail {
+            font-family: 'Mulish', sans-serif;
+            font-size: 13px;
+            color: #777;
+            margin-top: 2px;
+        }
+
+        .edu-body .detail a { color: #3a7bd5; text-decoration: none; }
+        .edu-body .detail a:hover { text-decoration: underline; }
+
+        /* Publications */
+        .pub-item {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 18px;
+            align-items: flex-start;
+        }
+
+        .pub-badge {
+            flex-shrink: 0;
+            width: 90px;
             text-align: center;
+            padding: 3px 6px;
+            border-radius: 5px;
+            font-family: 'Mulish', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            background: #e8f0fb;
+            color: #3a7bd5;
+            margin-top: 3px;
+            line-height: 1.4;
         }
 
-        .album-about a {
-            color: #555;
+        .pub-badge.submitted {
+            background: #f0f0f0;
+            color: #888;
+        }
+
+        .pub-body { flex: 1; }
+
+        .pub-body .pub-title {
+            font-weight: 700;
+            font-size: 14.5px;
+            color: #1a2a3a;
             text-decoration: none;
-            transition: 0.3s ease;
         }
 
-        .album-about a:hover {
-            color: #7dbf6b;
+        .pub-body .pub-title:hover { text-decoration: underline; color: #3a7bd5; }
+
+        .pub-body .pub-authors {
+            font-family: 'Mulish', sans-serif;
+            font-size: 13px;
+            color: #666;
+            margin-top: 2px;
         }
 
+        .pub-body .pub-venue {
+            font-family: 'Mulish', sans-serif;
+            font-size: 13px;
+            color: #555;
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        .pub-body .pub-links {
+            margin-top: 4px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .pub-link {
+            font-family: 'Mulish', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            color: #3a7bd5;
+            text-decoration: none;
+            border: 1px solid #3a7bd5;
+            padding: 1px 7px;
+            border-radius: 3px;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .pub-link:hover { background: #3a7bd5; color: #fff; }
+
+        /* Experience */
+        .exp-item { margin-bottom: 16px; }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .exp-title {
+            font-weight: 700;
+            font-size: 15px;
+            color: #1a2a3a;
+        }
+
+        .exp-title a { color: #1a2a3a; text-decoration: none; }
+        .exp-title a:hover { color: #3a7bd5; }
+
+        .exp-years {
+            font-family: 'Mulish', sans-serif;
+            font-size: 13px;
+            color: #888;
+            white-space: nowrap;
+        }
+
+        .exp-role {
+            font-family: 'Mulish', sans-serif;
+            font-size: 13.5px;
+            color: #555;
+            margin-top: 2px;
+        }
+
+        .exp-detail {
+            font-family: 'Mulish', sans-serif;
+            font-size: 13px;
+            color: #777;
+            margin-top: 3px;
+            line-height: 1.5;
+        }
+
+        .exp-detail a { color: #3a7bd5; text-decoration: none; }
+        .exp-detail a:hover { text-decoration: underline; }
+
+        /* Teaching — compact two-column table */
+        .teaching-grid {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 4px 16px;
+            font-family: 'Mulish', sans-serif;
+            font-size: 14px;
+        }
+
+        .teaching-grid .t-term { color: #888; }
+        .teaching-grid .t-course { color: #444; }
+
+        /* Honors */
+        .honors-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .honors-list li {
+            font-family: 'Mulish', sans-serif;
+            font-size: 14px;
+            color: #444;
+            padding: 4px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .honors-list li:last-child { border-bottom: none; }
+
+        .honors-list li::before {
+            content: '★ ';
+            color: #f5a623;
+            font-size: 12px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            font-family: 'Mulish', sans-serif;
+            font-size: 12px;
+            color: #aaa;
+            padding: 24px 0 0;
+            margin-top: 32px;
+            border-top: 1px solid #eee;
+        }
+
+        @media (max-width: 640px) {
+            .header { flex-direction: column; align-items: center; text-align: center; padding: 24px 20px 20px; }
+            .icon-row { justify-content: center; }
+            .content { padding: 0 20px; }
+            .edu-item { flex-direction: column; gap: 4px; }
+            .edu-years { width: auto; }
+            .pub-item { flex-direction: column; gap: 6px; }
+            .pub-badge { width: auto; display: inline-block; }
+            .exp-header { flex-direction: column; }
+        }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Mulish:wght@400;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <div class="profile-pic-outer">
-                <div class="profile-pic-inner" id="profile-pic">
-                    <div class="profile-pic-front">
-                        <img class="profile-pic" src="info/photo.jpg">
-                    </div>
-                    <div class="profile-pic-back">
-                        <img class="profile-pic" src="info/photo2.jpeg">
+<div class="container">
+
+    <!-- ── HEADER ── -->
+    <header class="header">
+        <div class="profile-pic-wrap">
+            <img src="info/profile.jpg" alt="Chuxuan Hu"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="initials" style="display:none">CH</div>
+        </div>
+        <div class="header-text">
+            <h1>Chuxuan Hu (胡楚瑄)</h1>
+            <p class="subtitle"> </p>
+            <p class="affiliation">
+                Siebel School of Computing and Data Science<br>
+                University of Illinois Urbana-Champaign<br>
+                3111 Siebel Center, 201 N. Goodwin Ave, Urbana, IL
+            </p>
+            <div class="icon-row">
+                <a class="icon-btn" href="mailto:chuxuan3@illinois.edu"><i class="fa fa-envelope"></i> Email</a>
+                <a class="icon-btn" href="https://scholar.google.com/citations?view_op=list_works&hl=en&hl=en&user=3O_PDBkAAAAJ"><i class="fa-brands fa-google-scholar"></i> Scholar</a>
+                <a class="icon-btn" href="https://github.com/Hu-Chuxuan"><i class="fab fa-github"></i> GitHub</a>
+                <a class="icon-btn" href="https://www.linkedin.com/in/chuxuan-hu-57bb481b3/"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a class="icon-btn" href="https://x.com/ChuxuanHu"><i class="fab fa-x-twitter"></i> Twitter</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="content">
+
+        <!-- ── ABOUT ── -->
+        <section class="section">
+            <h2>About Me</h2>
+            <p class="about-text">
+                Hi! I am a 3rd-year CS Ph.D. candidate
+                at the University of Illinois at Urbana-Champaign (UIUC), advised by
+                <a href="https://ddkang.github.io/">Prof. Daniel Kang</a>.
+                My research focuses on AI agents and LLM post-training for data.
+            </p>
+        </section>
+
+        <!-- ── PUBLICATIONS ── -->
+        <section class="section">
+            <h2>Selected Publications <span style="font-size:14px;font-weight:400;color:#888;">— <a href="https://scholar.google.com/citations?view_op=list_works&hl=en&hl=en&user=3O_PDBkAAAAJ" style="color:#3a7bd5;text-decoration:none;">full list on Google Scholar</a></span></h2>
+
+            <div class="pub-item">
+                <div class="pub-badge submitted">Preprint</div>
+                <div class="pub-body">
+                    <a class="pub-title" href="https://arxiv.org/abs/2603.18447">SODIUM: From Open Web Data to Queryable Databases</a>
+                    <div class="pub-authors"><strong>Chuxuan Hu</strong>, Philip Li, Maxwell Yang, and Daniel Kang</div>
+                    <div class="pub-venue">Preprint, 2026</div>
+                    <div class="pub-links">
+                        <a class="pub-link" href="https://arxiv.org/abs/2603.18447">paper</a>
+                        <a class="pub-link" href="https://github.com/uiuc-kang-lab/sodium">code</a>
                     </div>
                 </div>
             </div>
-            <h1>Hyoungjoo Kim</h1>
-            <p class="subtitle">PhD Student in Computer Science</p>
-            <div class="header-switch">
-                <a id="switch-research">Research</a>
-                <div class="header-switch-divider"></div>
-                <a id="switch-life">Life</a>
+
+            <div class="pub-item">
+                <div class="pub-badge">ICLR 2026</div>
+                <div class="pub-body">
+                    <a class="pub-title" href="https://arxiv.org/abs/2506.19733">Breaking Barriers: Do Reinforcement Post Training Gains Transfer To Unseen Domains?</a>
+                    <div class="pub-authors"><strong>Chuxuan Hu</strong>, Yuxuan Zhu, Antony Kellermann, Caleb Biddulph, Suppakit Waiwitlikhit, Jason Benn, and Daniel Kang</div>
+                    <div class="pub-venue">International Conference on Learning Representations (ICLR), 2026</div>
+                    <div class="pub-links">
+                        <a class="pub-link" href="https://arxiv.org/abs/2506.19733">paper</a>
+                        <a class="pub-link" href="https://github.com/uiuc-kang-lab/rlvr-generalizability">code</a>
+                        <a class="pub-link" href="https://huggingface.co/collections/uiuc-kang-lab/rl-generalizability">data</a>
+                    </div>
+                </div>
             </div>
-            <div class="header-icons">
-                <a href="cv/hyoungjookim.pdf"><strong>CV</strong></a>
-                <a href="https://scholar.google.com/citations?user=sYhlQ1YAAAAJ&hl=en"><i class="fa-brands fa-google-scholar"></i></a>
-                <a href="https://github.com/hyoungjook"><i class="fab fa-github"></i></a>
-                <a href="https://www.linkedin.com/in/hyoungjoo-kim-546986194"><i class="fab fa-linkedin"></i></a>
+
+            <div class="pub-item">
+                <div class="pub-badge">SIGMOD 2026</div>
+                <div class="pub-body">
+                    <a class="pub-title" href="https://arxiv.org/abs/2510.27238">DRAMA: Unifying Data Retrieval and Analysis for Open-Domain Analytic Queries</a>
+                    <div class="pub-authors"><strong>Chuxuan Hu</strong>, Maxwell Yang, James Weiland, Yeji Lim, Suhas Palawala, and Daniel Kang</div>
+                    <div class="pub-venue">ACM International Conference on Management of Data (SIGMOD), 2026</div>
+                    <div class="pub-links">
+                        <a class="pub-link" href="https://arxiv.org/abs/2510.27238">paper</a>
+                        <a class="pub-link" href="https://github.com/Hu-Chuxuan/drama">code</a>
+                    </div>
+                </div>
             </div>
-        </header>
-        <div class="content" id="content"></div>
-    </div>
 
-    <script>
-        
-        const front_page_json = 'info/me.json';
-        const back_page_json = 'info/me2.json';
-        let toggled = true;
-        document.getElementById('switch-research').addEventListener('click', function(event) {
-            if (!toggled) {
-                toggled = true;
-                toggleSwitch(toggled);
-            }
-        });
-        document.getElementById('switch-life').addEventListener('click', function(event) {
-            if (toggled) {
-                toggled = false;
-                toggleSwitch(toggled);
-            }
-        });
-        document.getElementById('profile-pic').addEventListener('click', function(event){
-            toggled = !toggled;
-            toggleSwitch(toggled);
-        });
-        toggleSwitch(toggled);
+            <div class="pub-item">
+                <div class="pub-badge">ACL 2025</div>
+                <div class="pub-body">
+                    <a class="pub-title" href="https://aclanthology.org/2025.findings-acl.1210/">REPRO-Bench: Can AI Agents Assess the Reproducibility of Social Science Papers?</a>
+                    <div class="pub-authors"><strong>Chuxuan Hu</strong>, Liyun Zhang, Yeji Lim, Aum Wadhwani, Austin Peters, and Daniel Kang</div>
+                    <div class="pub-venue">Findings of the Association for Computational Linguistics (ACL), 2025</div>
+                    <div class="pub-links">
+                        <a class="pub-link" href="https://aclanthology.org/2025.findings-acl.1210/">paper</a>
+                        <a class="pub-link" href="https://huggingface.co/datasets/chuxuan/REPRO-Bench/">data</a>
+                        <a class="pub-link" href="https://github.com/uiuc-kang-lab/REPRO-Bench">code</a>
+                    </div>
+                </div>
+            </div>
 
-        function toggleSwitch(is_research) {
-            const inner = document.querySelector('.profile-pic-inner');
-            if (is_research) {
-                inner.style.transform = '';
-                updatePageContent(front_page_json);
-            } else {
-                inner.style.transform = 'rotateY(180deg)';
-                updatePageContent(back_page_json);
-            }
-            const WHITE = '#fff';
-            const GREEN = '#7dbf6b';
-            const sw_research = document.getElementById('switch-research');
-            const sw_life = document.getElementById('switch-life');
-            if (is_research) {
-                sw_research.style.color = WHITE;
-                sw_research.style.backgroundColor = GREEN;
-                sw_life.style.color = GREEN;
-                sw_life.style.backgroundColor = WHITE;
-            }
-            else {
-                sw_research.style.color = GREEN;
-                sw_research.style.backgroundColor = WHITE;
-                sw_life.style.color = WHITE;
-                sw_life.style.backgroundColor = GREEN;
-            }
-        }
-        
-        function updatePageContent(json_file) {
-            document.getElementById('content').innerHTML = '';
-            fetch(json_file)
-                .then(response => response.json())
-                .then(data => {
-                    generateSections(data.sections);
-                })
-                .catch(error => console.error('Error fetching json:', error));
-        }
-        
-        function generateSections(sections) {
-            sections.forEach(section => {
-                if (!section.show_in_html) {
-                    return;
-                }
+            <div class="pub-item">
+                <div class="pub-badge">VLDB 2025</div>
+                <div class="pub-body">
+                    <a class="pub-title" href="https://arxiv.org/abs/2501.03892">LEAP: LLM-powered End-to-end Automatic Library for Processing Social Science Queries on Unstructured Data</a>
+                    <div class="pub-authors"><strong>Chuxuan Hu</strong>, Austin Peters, and Daniel Kang</div>
+                    <div class="pub-venue">Proceedings of the VLDB Endowment, 2025</div>
+                    <div class="pub-links">
+                        <a class="pub-link" href="https://arxiv.org/abs/2501.03892">paper</a>
+                        <a class="pub-link" href="https://github.com/uiuc-kang-lab/leap">code</a>
+                        <a class="pub-link" href="https://huggingface.co/datasets/chuxuan/quiet-ml/tree/main/quiet-ml">data</a>
+                    </div>
+                </div>
+            </div>
 
-                const sectionElement = document.createElement('section');
-                sectionElement.classList.add('section');
+            <div class="pub-item">
+                <div class="pub-badge">SDM 2024</div>
+                <div class="pub-body">
+                    <a class="pub-title" href="https://epubs.siam.org/doi/abs/10.1137/1.9781611978032.2">GENIUS: Subteam Replacement with Clustering-based Graph Neural Network</a>
+                    <div class="pub-authors"><strong>Chuxuan Hu</strong>, Qinghai Zhou, and Hanghang Tong</div>
+                    <div class="pub-venue">SIAM International Conference on Data Mining (SDM), 2024</div>
+                    <div class="pub-links">
+                        <a class="pub-link" href="https://epubs.siam.org/doi/abs/10.1137/1.9781611978032.2">paper</a>
+                        <a class="pub-link" href="https://github.com/Hu-Chuxuan/GENIUS.git">code</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-                const titleElement = document.createElement('h2');
-                titleElement.textContent = section.title;
-                sectionElement.appendChild(titleElement);
+        <!-- ── INDUSTRY ── -->
+        <section class="section">
+            <h2>Industry Experience</h2>
 
-                const format = section.format;
-                switch (format) {
-                    case 'paragraph':
-                        generateParagraphSection(sectionElement, section.items);
-                        break;
-                    case 'organization':
-                        generateOrganizationSection(sectionElement, section.items);
-                        break;
-                    case 'publication':
-                        generatePublicationSection(sectionElement, section.items);
-                        break;
-                    case 'simple':
-                        generateSimpleSection(sectionElement, section.items);
-                        break;
-                    case 'album':
-                        generateAlbumSection(sectionElement, section.items);
-                        break;
-                    default:
-                        console.error('Error parsing json format');
-                }
+            <div class="exp-item">
+                <div class="exp-header">
+                    <div class="exp-title"><a href="https://www.microsoft.com/en-us/research/">Microsoft Research</a> &nbsp;·&nbsp; Research Intern &nbsp;·&nbsp; Redmond, WA</div>
+                    <div class="exp-years">May – Aug 2025</div>
+                </div>
+                <div class="exp-detail">Hosted by <a href="https://www.microsoft.com/en-us/research/people/yeyehe/">Dr. Yeye He</a>, <a href="https://www.microsoft.com/en-us/research/group/datasystems/">Data Systems Group</a></div>
+            </div>
+        </section>
 
-                document.getElementById('content').appendChild(sectionElement);
-            });
-        }
+        <!-- ── TEACHING ── -->
+        <section class="section">
+            <h2>Teaching Experience</h2>
+            <div class="teaching-grid">
+                <div class="t-term">Fall 2025</div>    <div class="t-course">Teaching Assistant — CS 411: Database Systems</div>
+            </div>
+        </section>
 
-        function generateParagraphSection(sectionElement, items) {
-            items.forEach(item => {
-                const itemElement = document.createElement('p');
-                itemElement.innerHTML = item;
-                sectionElement.appendChild(itemElement);
-            })
-        }
+        <div class="footer">
+            Last updated April 2026 &nbsp;·&nbsp; Chuxuan Hu &nbsp;·&nbsp; Template adapted from <a href="https://hyoungjook.github.io/" style="color:#aaa;">Hyoungjoo Kim</a>
+        </div>
 
-        function generateOrganizationSection(sectionElement, items) {
-            items.forEach(item => {
-                const itemElement = document.createElement('p');
-                itemElement.innerHTML = `<a href=${item.organization_link}><strong>${item.organization}</strong></a>`
-                if (item.organization2) {
-                    itemElement.innerHTML += ` & <a href=${item.organization2_link}><strong>${item.organization2}</strong></a>`
-                }
-                itemElement.innerHTML += ` <span><i>${item.years}</i></span>`;
-                if (item.job_title) {
-                    itemElement.innerHTML += `<br>${item.job_title}`;
-                }
-                if (item.details) {
-                    itemElement.innerHTML += `<br>${item.details[0]}`;
-                }
-                sectionElement.appendChild(itemElement);
-            })
-        }
-
-        function generatePublicationSection(sectionElement, items) {
-            items.forEach(item => {
-                const itemElement = document.createElement('p');
-                itemElement.innerHTML = `${item.authors}<br><a href=${item.pub_link}><strong>${item.pub_title}</strong></a><br>` +
-                                        `<i>${item.journal}</i>, ${item.year}`;
-                if (item.etc) {
-                    itemElement.innerHTML += ` (${item.etc})`;
-                }
-                if (item.slides) {
-                    itemElement.innerHTML += ` <a href=${item.slides}>[Slides]</a>`;
-                }
-                if (item.poster) {
-                    itemElement.innerHTML += ` <a href=${item.poster}>[Poster]</a>`;
-                }
-                if (item.blog) {
-                    itemElement.innerHTML += ` <a href=${item.blog}>[Blog]</a>`;
-                }
-                sectionElement.appendChild(itemElement);
-            })
-        }
-
-        function generateSimpleSection(sectionElement, items) {
-            items.forEach(item => {
-                const itemElement = document.createElement('p');
-                if (item.years) {
-                    itemElement.innerHTML = `${item.title} <span><i>${item.years}</i></span>`
-                }
-                else {
-                    itemElement.innerHTML = `${item.title}`;
-                }
-                sectionElement.appendChild(itemElement);
-            })
-        }
-
-        function generateAlbumSection(sectionElement, items) {
-            const albumElement = document.createElement('div');
-            albumElement.classList.add('album');
-            items.forEach(item => {
-                const itemElement = document.createElement('div');
-                itemElement.classList.add('album-item');
-                const photo = document.createElement('img');
-                photo.classList.add('album-photo')
-                photo.src = item.photo;
-                itemElement.appendChild(photo);
-                const about = document.createElement('div');
-                about.classList.add('album-about');
-                about.innerHTML = `<a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&query=${item.location}">${item.about}</a>`;
-                itemElement.appendChild(about);
-                albumElement.appendChild(itemElement);
-            })
-            sectionElement.appendChild(albumElement);
-        }
-
-    </script>
+    </div><!-- /content -->
+</div><!-- /container -->
 </body>
 </html>
